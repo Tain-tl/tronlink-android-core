@@ -219,8 +219,8 @@ public class DataUploader {
     }
 
     private ReporterHttpApi createStatDataAPI(Config config) {
-        // accepted: [Q-04] Interceptor still reads global getFormatPlain(); metrics-only
-        // Config/format race, no asset path. Scan report 2026-07-14.
+        // The host signs the final request before Core encrypts the two statistics fields.
+        // Keep the legacy formatPlain API for callers, but pure V2 always encrypts this endpoint.
         okhttp3.OkHttpClient httpClient = config.okHttpClient.newBuilder()
                 .addInterceptor(new DataFormatInterceptor())
                 .build();
